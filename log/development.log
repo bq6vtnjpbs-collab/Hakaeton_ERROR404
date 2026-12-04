@@ -2,3 +2,151 @@ Using vips to process variants requires the libvips library. Please install libv
 Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
 Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
 Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mCACHE ActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (2.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-12-04 19:07:37.368022', '2026-12-04 19:07:37.368025') RETURNING "key" /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+Migrating to CreateUsers (20261204182304)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "full_name" varchar, "login" varchar, "email" varchar, "password_digest" varchar, "role" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204182304') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateCriterions (20261204183759)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "criterions" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "activity_area" varchar, "criterion_number" text, "name" varchar, "level" integer, "scoring_type" varchar, "points" integer, "divide_by_authors" boolean, "required_documents_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_b6bf57f96a"
+FOREIGN KEY ("required_documents_id")
+  REFERENCES "required_documents" ("id")
+) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_criterions_on_required_documents_id" ON "criterions" ("required_documents_id") /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204183759') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateCampaigns (20261204184023)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "campaigns" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "campaign_type" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204184023') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateEvents (20261204184437)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (1.3ms)[0m  [1m[35mCREATE TABLE "events" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "campaign_id_id" integer NOT NULL, "name" varchar, "submission_starts_at" datetime(6), "submission_ends_at" datetime(6), "upload_window_days" integer, "status" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_fb4a92c908"
+FOREIGN KEY ("campaign_id_id")
+  REFERENCES "campaign_ids" ("id")
+) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_events_on_campaign_id_id" ON "events" ("campaign_id_id") /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204184437') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateDocuments (20261204185146)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "documents" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "student_id_id" integer NOT NULL, "event_id_id" integer NOT NULL, "criterion_id_id" integer NOT NULL, "file_hash" varchar, "status" varchar, "ocr_text" varchar, "document_type" varchar, "holder_name" varchar, "organization" varchar, "issued_at" datetime(6), "llm_reasoning" varchar, "llm_raw_response" varchar, "rejection_reason" varchar, "awarded_points" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_80d7cc0366"
+FOREIGN KEY ("student_id_id")
+  REFERENCES "student_ids" ("id")
+, CONSTRAINT "fk_rails_97d53e09fc"
+FOREIGN KEY ("event_id_id")
+  REFERENCES "event_ids" ("id")
+, CONSTRAINT "fk_rails_a2bd7fedd0"
+FOREIGN KEY ("criterion_id_id")
+  REFERENCES "criterion_ids" ("id")
+) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_documents_on_student_id_id" ON "documents" ("student_id_id") /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_documents_on_event_id_id" ON "documents" ("event_id_id") /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_documents_on_criterion_id_id" ON "documents" ("criterion_id_id") /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204185146') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateReviews (20261204185541)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "reviews" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "document_id_id" integer NOT NULL, "validator_id_id" integer NOT NULL, "decision" varchar, "comment" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_b0030aea90"
+FOREIGN KEY ("document_id_id")
+  REFERENCES "document_ids" ("id")
+, CONSTRAINT "fk_rails_6a9e8e8cc7"
+FOREIGN KEY ("validator_id_id")
+  REFERENCES "validator_ids" ("id")
+) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reviews_on_document_id_id" ON "reviews" ("document_id_id") /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reviews_on_validator_id_id" ON "reviews" ("validator_id_id") /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204185541') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateOrders (20261204185713)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "orders" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "order_number" text, "issued_at" datetime(6), "gratitude_level" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204185713') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateOrderStudents (20261204185835)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "order_students" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "order_id_id" integer NOT NULL, "user_id_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_0b02a46231"
+FOREIGN KEY ("order_id_id")
+  REFERENCES "order_ids" ("id")
+, CONSTRAINT "fk_rails_16a6cd3d52"
+FOREIGN KEY ("user_id_id")
+  REFERENCES "user_ids" ("id")
+) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_order_students_on_order_id_id" ON "order_students" ("order_id_id") /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_order_students_on_user_id_id" ON "order_students" ("user_id_id") /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204185835') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateAchievements (20261204190221)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "achievements" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "student_id_id" integer NOT NULL, "criterion_id_id" integer NOT NULL, "points" integer, "source_type" varchar, "source_id_id" integer NOT NULL, "achieved_at" datetime(6), "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_a98a52ebe8"
+FOREIGN KEY ("student_id_id")
+  REFERENCES "student_ids" ("id")
+, CONSTRAINT "fk_rails_21f96a8622"
+FOREIGN KEY ("criterion_id_id")
+  REFERENCES "criterion_ids" ("id")
+, CONSTRAINT "fk_rails_bf649adf3c"
+FOREIGN KEY ("source_id_id")
+  REFERENCES "source_ids" ("id")
+) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_achievements_on_student_id_id" ON "achievements" ("student_id_id") /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_achievements_on_criterion_id_id" ON "achievements" ("criterion_id_id") /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_achievements_on_source_id_id" ON "achievements" ("source_id_id") /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204190221') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateRankingEntries (20261204190418)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "ranking_entries" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "event_id_id" integer NOT NULL, "student_id_id" integer NOT NULL, "total_points" integer, "position" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_09b85a961b"
+FOREIGN KEY ("event_id_id")
+  REFERENCES "event_ids" ("id")
+, CONSTRAINT "fk_rails_230b9a1405"
+FOREIGN KEY ("student_id_id")
+  REFERENCES "student_ids" ("id")
+) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_ranking_entries_on_event_id_id" ON "ranking_entries" ("event_id_id") /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_ranking_entries_on_student_id_id" ON "ranking_entries" ("student_id_id") /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204190418') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+Migrating to CreateAuditLogs (20261204190715)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "audit_logs" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id_id" integer NOT NULL, "action" varchar, "auditable_type" varchar, "auditable_id_id" integer NOT NULL, "details" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_a8ce677c19"
+FOREIGN KEY ("user_id_id")
+  REFERENCES "user_ids" ("id")
+, CONSTRAINT "fk_rails_c4f6e9c64d"
+FOREIGN KEY ("auditable_id_id")
+  REFERENCES "auditable_ids" ("id")
+) /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_audit_logs_on_user_id_id" ON "audit_logs" ("user_id_id") /*application='HakaetonError404'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_audit_logs_on_auditable_id_id" ON "audit_logs" ("auditable_id_id") /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261204190715') RETURNING "version" /*application='HakaetonError404'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='HakaetonError404'*/[0m

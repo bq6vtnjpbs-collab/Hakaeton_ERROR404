@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  campaign_id: one
+  name: MyString
+  submission_starts_at: 2026-12-04 22:44:37
+  submission_ends_at: 2026-12-04 22:44:37
+  upload_window_days: 1
+  status: MyString
+
+two:
+  campaign_id: two
+  name: MyString
+  submission_starts_at: 2026-12-04 22:44:37
+  submission_ends_at: 2026-12-04 22:44:37
+  upload_window_days: 1
+  status: MyString
