@@ -1,33 +1,39 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  student_id: one
-  event_id: one
-  criterion_id: one
+  student: one
+  event: one
+  criterion: one
   file_hash: MyString
   status: MyString
-  ocr_text: MyString
+  ocr_text: MyText
   document_type: MyString
   holder_name: MyString
   organization: MyString
-  issued_at: 2026-12-04 22:51:46
-  llm_reasoning: MyString
-  llm_raw_response: MyString
+  issued_at: 2026-12-05
+  level: MyString
+  scoring_type: MyString
+  authors_count: 1
+  llm_reasoning: MyText
+  llm_raw_response: MyText
   rejection_reason: MyString
   awarded_points: 1
 
 two:
-  student_id: two
-  event_id: two
-  criterion_id: two
+  student: two
+  event: two
+  criterion: two
   file_hash: MyString
   status: MyString
-  ocr_text: MyString
+  ocr_text: MyText
   document_type: MyString
   holder_name: MyString
   organization: MyString
-  issued_at: 2026-12-04 22:51:46
-  llm_reasoning: MyString
-  llm_raw_response: MyString
+  issued_at: 2026-12-05
+  level: MyString
+  scoring_type: MyString
+  authors_count: 1
+  llm_reasoning: MyText
+  llm_raw_response: MyText
   rejection_reason: MyString
   awarded_points: 1

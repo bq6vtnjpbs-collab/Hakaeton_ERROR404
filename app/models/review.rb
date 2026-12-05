@@ -1,4 +1,6 @@
 class Review < ApplicationRecord
-  belongs_to :Document, foreign_key: :document_id
-  belongs_to :User, as: validator
+  belongs_to :document
+  belongs_to :validator, class_name: "User"
+
+  validates :decision, inclusion: { in: %w[approved rejected] }
 end

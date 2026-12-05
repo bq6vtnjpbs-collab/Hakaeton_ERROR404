@@ -1,4 +1,7 @@
 class OrderStudent < ApplicationRecord
-  belongs_to :Order, foreign_key: :order_id
-  belongs_to :User, foreign_key: :user_id
+  belongs_to :order
+  belongs_to :user
+
+  # студент не может попасть в один и тот же приказ дважды: один студент + один приказ - одна пара
+  validates :user_id, uniqueness: { scope: :order_id }
 end

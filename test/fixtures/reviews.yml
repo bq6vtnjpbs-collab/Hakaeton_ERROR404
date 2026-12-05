@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  document_id: one
-  validator_id: one
+  document: one
+  validator: one
   decision: MyString
   comment: MyString
 
 two:
-  document_id: two
-  validator_id: two
+  document: two
+  validator: two
   decision: MyString
   comment: MyString

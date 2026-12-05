@@ -2,20 +2,20 @@
 
 one:
   activity_area: MyString
-  criterion_number: MyText
+  criterion_number: MyString
   name: MyString
-  level: 1
+  level: MyString
   scoring_type: MyString
   points: 1
   divide_by_authors: false
-  required_documents: one
+  required_documents: MyText
 
 two:
   activity_area: MyString
-  criterion_number: MyText
+  criterion_number: MyString
   name: MyString
-  level: 1
+  level: MyString
   scoring_type: MyString
   points: 1
   divide_by_authors: false
-  required_documents: two
+  required_documents: MyText

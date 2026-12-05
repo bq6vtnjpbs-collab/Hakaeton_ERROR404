@@ -10,31 +10,50 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_190715) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_233221) do
   create_table "achievements", force: :cascade do |t|
-    t.integer "student_id_id", null: false
-    t.integer "criterion_id_id", null: false
+    t.integer "student_id", null: false
+    t.integer "criterion_id", null: false
+    t.integer "order_id"
+    t.integer "document_id"
     t.integer "points"
-    t.string "source_type"
-    t.integer "source_id_id", null: false
-    t.datetime "achieved_at"
+    t.date "achieved_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["criterion_id_id"], name: "index_achievements_on_criterion_id_id"
-    t.index ["source_id_id"], name: "index_achievements_on_source_id_id"
-    t.index ["student_id_id"], name: "index_achievements_on_student_id_id"
+    t.integer "event_id", null: false
+    t.index ["criterion_id"], name: "index_achievements_on_criterion_id"
+    t.index ["document_id"], name: "index_achievements_on_document_id"
+    t.index ["event_id"], name: "index_achievements_on_event_id"
+    t.index ["order_id"], name: "index_achievements_on_order_id"
+    t.index ["student_id"], name: "index_achievements_on_student_id"
   end
 
-  create_table "audit_logs", force: :cascade do |t|
-    t.integer "user_id_id", null: false
-    t.string "action"
-    t.string "auditable_type"
-    t.integer "auditable_id_id", null: false
-    t.string "details"
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["auditable_id_id"], name: "index_audit_logs_on_auditable_id_id"
-    t.index ["user_id_id"], name: "index_audit_logs_on_user_id_id"
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
   create_table "campaigns", force: :cascade do |t|
@@ -46,115 +65,126 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_190715) do
 
   create_table "criterions", force: :cascade do |t|
     t.string "activity_area"
-    t.text "criterion_number"
+    t.string "criterion_number"
     t.string "name"
-    t.integer "level"
+    t.string "level"
     t.string "scoring_type"
     t.integer "points"
-    t.boolean "divide_by_authors"
-    t.integer "required_documents_id", null: false
+    t.boolean "divide_by_authors", default: false, null: false
+    t.text "required_documents"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["required_documents_id"], name: "index_criterions_on_required_documents_id"
   end
 
   create_table "documents", force: :cascade do |t|
-    t.integer "student_id_id", null: false
-    t.integer "event_id_id", null: false
-    t.integer "criterion_id_id", null: false
+    t.integer "student_id", null: false
+    t.integer "event_id", null: false
+    t.integer "criterion_id"
     t.string "file_hash"
-    t.string "status"
-    t.string "ocr_text"
+    t.string "status", default: "uploaded"
+    t.text "ocr_text"
     t.string "document_type"
     t.string "holder_name"
     t.string "organization"
-    t.datetime "issued_at"
-    t.string "llm_reasoning"
-    t.string "llm_raw_response"
+    t.date "issued_at"
+    t.string "level"
+    t.string "scoring_type"
+    t.integer "authors_count"
+    t.text "llm_reasoning"
+    t.text "llm_raw_response"
     t.string "rejection_reason"
     t.integer "awarded_points"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["criterion_id_id"], name: "index_documents_on_criterion_id_id"
-    t.index ["event_id_id"], name: "index_documents_on_event_id_id"
-    t.index ["student_id_id"], name: "index_documents_on_student_id_id"
+    t.index ["criterion_id"], name: "index_documents_on_criterion_id"
+    t.index ["event_id"], name: "index_documents_on_event_id"
+    t.index ["file_hash"], name: "index_documents_on_file_hash"
+    t.index ["student_id"], name: "index_documents_on_student_id"
   end
 
   create_table "events", force: :cascade do |t|
-    t.integer "campaign_id_id", null: false
+    t.integer "campaign_id", null: false
     t.string "name"
     t.datetime "submission_starts_at"
     t.datetime "submission_ends_at"
     t.integer "upload_window_days"
-    t.string "status"
+    t.string "status", default: "accepting"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["campaign_id_id"], name: "index_events_on_campaign_id_id"
+    t.index ["campaign_id"], name: "index_events_on_campaign_id"
   end
 
   create_table "order_students", force: :cascade do |t|
-    t.integer "order_id_id", null: false
-    t.integer "user_id_id", null: false
+    t.integer "order_id", null: false
+    t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["order_id_id"], name: "index_order_students_on_order_id_id"
-    t.index ["user_id_id"], name: "index_order_students_on_user_id_id"
+    t.index ["order_id", "user_id"], name: "index_order_students_on_order_id_and_user_id", unique: true
+    t.index ["order_id"], name: "index_order_students_on_order_id"
+    t.index ["user_id"], name: "index_order_students_on_user_id"
   end
 
   create_table "orders", force: :cascade do |t|
-    t.text "order_number"
-    t.datetime "issued_at"
-    t.integer "gratitude_level"
+    t.string "order_number"
+    t.date "issued_at"
+    t.integer "criterion_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["criterion_id"], name: "index_orders_on_criterion_id"
   end
 
   create_table "ranking_entries", force: :cascade do |t|
-    t.integer "event_id_id", null: false
-    t.integer "student_id_id", null: false
+    t.integer "event_id", null: false
+    t.integer "student_id", null: false
     t.integer "total_points"
     t.integer "position"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["event_id_id"], name: "index_ranking_entries_on_event_id_id"
-    t.index ["student_id_id"], name: "index_ranking_entries_on_student_id_id"
+    t.index ["event_id", "student_id"], name: "index_ranking_entries_on_event_id_and_student_id", unique: true
+    t.index ["event_id"], name: "index_ranking_entries_on_event_id"
+    t.index ["student_id"], name: "index_ranking_entries_on_student_id"
   end
 
   create_table "reviews", force: :cascade do |t|
-    t.integer "document_id_id", null: false
-    t.integer "validator_id_id", null: false
+    t.integer "document_id", null: false
+    t.integer "validator_id", null: false
     t.string "decision"
     t.string "comment"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["document_id_id"], name: "index_reviews_on_document_id_id"
-    t.index ["validator_id_id"], name: "index_reviews_on_validator_id_id"
+    t.index ["document_id"], name: "index_reviews_on_document_id"
+    t.index ["validator_id"], name: "index_reviews_on_validator_id"
   end
 
   create_table "users", force: :cascade do |t|
     t.string "full_name"
     t.string "login"
-    t.string "email"
     t.string "password_digest"
     t.string "role"
+    t.string "group_name"
+    t.string "institute"
+    t.string "study_direction"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["login"], name: "index_users_on_login", unique: true
   end
 
-  add_foreign_key "achievements", "criterion_ids"
-  add_foreign_key "achievements", "source_ids"
-  add_foreign_key "achievements", "student_ids"
-  add_foreign_key "audit_logs", "auditable_ids"
-  add_foreign_key "audit_logs", "user_ids"
-  add_foreign_key "criterions", "required_documents", column: "required_documents_id"
-  add_foreign_key "documents", "criterion_ids"
-  add_foreign_key "documents", "event_ids"
-  add_foreign_key "documents", "student_ids"
-  add_foreign_key "events", "campaign_ids"
-  add_foreign_key "order_students", "order_ids"
-  add_foreign_key "order_students", "user_ids"
-  add_foreign_key "ranking_entries", "event_ids"
-  add_foreign_key "ranking_entries", "student_ids"
-  add_foreign_key "reviews", "document_ids"
-  add_foreign_key "reviews", "validator_ids"
+  add_foreign_key "achievements", "criterions"
+  add_foreign_key "achievements", "documents"
+  add_foreign_key "achievements", "events"
+  add_foreign_key "achievements", "orders"
+  add_foreign_key "achievements", "users", column: "student_id"
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "documents", "criterions"
+  add_foreign_key "documents", "events"
+  add_foreign_key "documents", "users", column: "student_id"
+  add_foreign_key "events", "campaigns"
+  add_foreign_key "order_students", "orders"
+  add_foreign_key "order_students", "users"
+  add_foreign_key "orders", "criterions"
+  add_foreign_key "ranking_entries", "events"
+  add_foreign_key "ranking_entries", "users", column: "student_id"
+  add_foreign_key "reviews", "documents"
+  add_foreign_key "reviews", "users", column: "validator_id"
 end
