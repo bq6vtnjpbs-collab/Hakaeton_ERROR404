@@ -6,9 +6,7 @@ class EventsController < ApplicationController
   before_action :ensure_accepting_status!, only: %i[edit update]
 
   def index
-    filters = params.permit(:campaign_id, :status).to_h.compact_blank
-    filters[:status] = 'accepting' if current_user.role == 'student'
-    @events = Event.where(filters)
+    @events = Event.where(status: %w[accepting closed ranking_completed]) if current_user.role == 'student'
   end
 
   def new
@@ -67,15 +65,15 @@ class EventsController < ApplicationController
   private
 
   def set_campaign
-    @campaign = Campaign.find(params.expect(:campaign_id))
+    @campaign = Campaign.find(params[:campaign_id])
   end
 
   def set_event
-    @event = Event.find(params.expect(:id))
+    @event = Event.find(params[:id])
   end
 
   def event_params
-    params.expect(event: %i[name submission_starts_at submission_ends_at upload_window_days])
+    params.require(:event).permit(:name, :submission_starts_at, :submission_ends_at, :upload_window_days, :campaign_id)
   end
 
   def authorize_reviewer
