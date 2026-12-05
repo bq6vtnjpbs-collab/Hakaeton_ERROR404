@@ -6,7 +6,11 @@ class EventsController < ApplicationController
   before_action :ensure_accepting_status!, only: %i[edit update]
 
   def index
-    @events = Event.where(status: %w[accepting closed ranking_completed]) if current_user.role == 'student'
+    @events = if current_user.role.eql?('student')
+                Event.where(status: %w[accepting closed ranking_completed])
+              else
+                Event.all
+              end
   end
 
   def new
@@ -22,11 +26,9 @@ class EventsController < ApplicationController
     end
   end
 
-  def show
-  end
+  def show; end
 
-  def edit
-  end
+  def edit; end
 
   def update
     if @event.update(event_params)
@@ -37,7 +39,7 @@ class EventsController < ApplicationController
   end
 
   def close
-    unless @event.status == 'accepting'
+    unless @event.status.eql?('accepting')
       redirect_to @event, alert: 'Event can be closed only in collecting data status'
       return
     end
@@ -50,16 +52,7 @@ class EventsController < ApplicationController
   end
 
   def complete_ranking
-    unless @event.status == 'closed'
-      redirect_to @event, alert: 'U can build diagram after closing event'
-      return
-    end
-
-    if @event.update(status: 'ranking_completed')
-      redirect_to @event, notice: 'Diagram successfully created'
-    else
-      redirect_to @event, alert: @event.errors.full_messages.to_sentence
-    end
+    redirect_to event_ranking_path(@event), alert: 'Use ranking calculator to complete the event'
   end
 
   private
@@ -73,15 +66,15 @@ class EventsController < ApplicationController
   end
 
   def event_params
-    params.require(:event).permit(:name, :submission_starts_at, :submission_ends_at, :upload_window_days, :campaign_id)
+    params.require(:event).permit(:name, :submission_starts_at, :submission_ends_at, :upload_window_days)
   end
 
   def authorize_reviewer
-    head :forbidden unless current_user&.role == 'reviewer'
+    head :forbidden unless current_user&.role.eql?('reviewer')
   end
 
   def ensure_accepting_status!
-    return if @event.status == 'accepting'
+    return if @event.status.eql?('accepting')
 
     redirect_to @event, alert: 'Changing available only if collecting data season is opened'
   end

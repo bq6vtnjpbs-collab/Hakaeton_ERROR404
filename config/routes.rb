@@ -17,6 +17,9 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get 'up' => 'rails/health#show', as: :rails_health_check
 
+  get 'events/:event_id/ranking',            to: 'rankings#show',      as: :event_ranking
+  post 'events/:event_id/ranking/calculate', to: 'rankings#calculate', as: :calculate_event_ranking
+  get 'events/:event_id/ranking/export',     to: 'rankings#export',    as: :export_event_ranking
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
