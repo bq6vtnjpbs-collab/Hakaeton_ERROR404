@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <h1 class="text-primary mb-4">Загрузка документов</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <% if @events.any? %>
+        <%= form_with url: "/#{@user.login}/documents", method: :post, multipart: true do |form| %>
+          <div class="mb-4">
+            <label class="form-label fw-bold">Для какого события вы подаёте документы</label>
+            <% @events.each_with_index do |event, index| %>
+              <div class="form-check border rounded p-3 mb-2 ps-5">
+                <%= radio_button_tag "event_id", event.id, index.zero?, class: "form-check-input" %>
+                <label class="form-check-label w-100" for="event_id_<%= event.id %>">
+                  <strong><%= event.name %></strong>
+                  <div class="text-muted small">
+                    Приём документов: <%= event.submission_starts_at.strftime("%d.%m.%Y") %> — <%= event.submission_ends_at.strftime("%d.%m.%Y") %>
+                  </div>
+                </label>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold" for="files">Файлы</label>
+            <%= file_field_tag "files[]", multiple: true, required: true, accept: ".pdf,.jpg,.jpeg,.png", class: "form-control", id: "files" %>
+            <div class="form-text">PDF, JPG или PNG, не больше 10 файлов за раз</div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <%= form.submit "Загрузить", class: "btn btn-primary", id: "submit-button", disabled: true %>
+            <a href="/<%= @user.login %>/documents" class="btn btn-outline-secondary">Назад к документам</a>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="p-4 text-center">
+          <h5 class="text-muted mb-2">Сейчас нет событий, в которые принимаются документы</h5>
+          <a href="/<%= @user.login %>/documents" class="btn btn-outline-secondary">Назад к документам</a>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  var filesInput = document.getElementById("files");
+  var submitButton = document.getElementById("submit-button");
+
+  if (filesInput && submitButton) {
+    filesInput.addEventListener("change", function () {
+      submitButton.disabled = filesInput.files.length === 0;
+    });
+  }
+</script>

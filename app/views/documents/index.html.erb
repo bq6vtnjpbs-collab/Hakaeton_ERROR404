@@ -1,0 +1,97 @@
+<div class="container-fluid px-4 mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary mb-0">Мои документы</h1>
+    <a href="/<%= @user.login %>/documents/new" class="btn btn-primary">Загрузить документы</a>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <strong>Мои достижения</strong>
+      <span class="badge bg-success fs-6"><%= @achievements.sum(:points) %> б.</span>
+    </div>
+    <div class="card-body p-0">
+      <% if @achievements.any? %>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th class="ps-3">Основание</th>
+                <th>Критерий</th>
+                <th>Дата</th>
+                <th>Баллы</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @achievements.each do |achievement| %>
+                <tr>
+                  <td class="ps-3">
+                    <% if achievement.order %>
+                      Приказ <%= achievement.order.order_number %>
+                    <% else %>
+                      Документ <%= achievement.document&.file&.filename %>
+                    <% end %>
+                  </td>
+                  <td class="text-break"><%= achievement.criterion.criterion_number %> — <%= achievement.criterion.name %></td>
+                  <td class="text-muted small"><%= achievement.achieved_at&.strftime("%d.%m.%Y") %></td>
+                  <td><span class="badge bg-success"><%= achievement.points %></span></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="p-4 text-center">
+          <span class="text-muted">Достижений пока нет</span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <% if @documents.any? %>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th class="ps-3">Файл</th>
+                <th>Событие</th>
+                <th>Статус</th>
+                <th>Загружен</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @documents.each do |document| %>
+                <tr>
+                  <td class="ps-3">
+                    <% if document.file.attached? %>
+                      <strong class="text-break"><%= document.file.filename %></strong>
+                    <% else %>
+                      <span class="text-muted">Файл не прикреплён</span>
+                    <% end %>
+                  </td>
+                  <td><%= document.event.name %></td>
+                  <td>
+                    <% badge_class = case document.status
+                       when "approved" then "bg-success"
+                       when "rejected" then "bg-danger"
+                       when "pending_review" then "bg-warning text-dark"
+                       when "processing" then "bg-info text-dark"
+                       else "bg-secondary"
+                       end %>
+                    <span class="badge <%= badge_class %>"><%= document.status %></span>
+                  </td>
+                  <td class="text-muted small"><%= document.created_at.strftime("%d.%m.%Y %H:%M") %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="p-5 text-center">
+          <h5 class="text-muted mb-2">У вас пока нет документов</h5>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

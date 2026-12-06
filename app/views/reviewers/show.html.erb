@@ -1,0 +1,114 @@
+<div class="container-fluid px-4 py-4">
+  <h1 class="text-primary mb-4">Кабинет сотрудника-рецензента</h1>
+
+  <!-- Создание мероприятия -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+        <h5 class="card-title mb-0">Создание мероприятия</h5>
+      </div>
+
+      <p class="text-muted">
+        Выберите кампанию, для которой хотите создать мероприятие.
+      </p>
+
+      <div class="row g-3">
+        <% campaign_names = {
+          "scholarship" => "Отбор на повышенную стипендию",
+          "transfer" => "Перевод на обучение по бюджетной основе",
+          "green_apple" => "Награда «Зелёное яблоко»",
+          "summer_vacation" => "Набор на летний отпуск"
+        } %>
+
+        <% campaign_periods = {
+          "scholarship" => "2 раза в год",
+          "transfer" => "2 раза в год",
+          "green_apple" => "1 раз в год",
+          "summer_vacation" => "1 раз в год"
+        } %>
+
+        <% @campaigns.each do |campaign| %>
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 border">
+              <div class="card-body d-flex flex-column">
+                <h6 class="fw-bold mb-3">
+                  <%= campaign_names[campaign.campaign_type] || campaign.name %>
+                </h6>
+
+                <p class="text-muted small mt-auto mb-3">
+                  <%= campaign_periods[campaign.campaign_type] %>
+                </p>
+
+                <%= link_to "Создать мероприятие",
+                    "/reviewer/events/new?campaign_id=#{campaign.id}",
+                    class: "btn btn-outline-primary w-100" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Опубликованные мероприятия -->
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+
+      <div class="p-3 border-bottom">
+        <h5 class="mb-0">Опубликованные мероприятия</h5>
+      </div>
+
+      <% if @events.any? %>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th class="ps-3">Мероприятие</th>
+                <th>Начало приёма</th>
+                <th>Окончание приёма</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% @events.each do |event| %>
+                <tr>
+                  <td class="ps-3">
+                    <strong><%= event.campaign.name %></strong>
+                  </td>
+
+                  <td>
+                    <%= event.submission_starts_at.strftime("%d.%m.%Y") %>
+                  </td>
+
+                  <td>
+                    <%= event.submission_ends_at.strftime("%d.%m.%Y") %>
+                  </td>
+
+                  <td>
+                    <% if event.status == "accepting" %>
+                      <span class="badge bg-success">Приём документов</span>
+                    <% elsif event.status == "closed" %>
+                      <span class="badge bg-secondary">Приём закрыт</span>
+                    <% else %>
+                      <span class="badge bg-info text-dark">Рейтинг сформирован</span>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+
+      <% else %>
+        <div class="p-5 text-center">
+          <h5 class="text-muted mb-2">Мероприятия пока не созданы</h5>
+          <p class="text-muted mb-0">
+            Создайте первое мероприятие, выбрав одну из четырёх кампаний выше.
+          </p>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+</div>

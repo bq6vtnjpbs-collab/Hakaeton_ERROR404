@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_233221) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_235307) do
   create_table "achievements", force: :cascade do |t|
     t.integer "student_id", null: false
     t.integer "criterion_id", null: false
@@ -20,7 +20,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_233221) do
     t.date "achieved_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "event_id", null: false
+    t.integer "event_id"
     t.index ["criterion_id"], name: "index_achievements_on_criterion_id"
     t.index ["document_id"], name: "index_achievements_on_document_id"
     t.index ["event_id"], name: "index_achievements_on_event_id"

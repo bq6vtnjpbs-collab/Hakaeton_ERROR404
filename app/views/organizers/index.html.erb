@@ -1,0 +1,41 @@
+<div class="container-fluid px-4 mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary mb-0">Приказы о благодарности</h1>
+    <a href="/<%= @user.login %>/orders/new" class="btn btn-primary">Внести приказ</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <% if @orders.any? %>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th class="ps-3">Номер</th>
+                <th>Дата</th>
+                <th>Критерий</th>
+                <th>Баллы</th>
+                <th>Студентов</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @orders.each do |order| %>
+                <tr>
+                  <td class="ps-3"><strong><%= order.order_number %></strong></td>
+                  <td><%= order.issued_at.strftime("%d.%m.%Y") %></td>
+                  <td class="text-break"><%= order.criterion.criterion_number %> — <%= order.criterion.name %></td>
+                  <td><span class="badge bg-success"><%= order.criterion.points %></span></td>
+                  <td><%= order.order_students.size %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="p-5 text-center">
+          <h5 class="text-muted mb-2">Приказов пока нет</h5>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

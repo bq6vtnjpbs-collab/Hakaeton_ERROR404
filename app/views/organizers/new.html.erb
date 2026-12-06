@@ -1,0 +1,62 @@
+<div class="container mt-4">
+  <h1 class="text-primary mb-4">Внесение приказа</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <%= form_with url: "/#{@user.login}/orders", method: :post do |form| %>
+        <div class="mb-3">
+          <label class="form-label fw-bold" for="order_number">Номер приказа</label>
+          <%= text_field_tag "order_number", nil, class: "form-control", required: true %>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold" for="issued_at">Дата приказа</label>
+          <%= date_field_tag "issued_at", nil, class: "form-control", required: true %>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold" for="criterion_id">Уровень благодарности (критерий шкалы)</label>
+          <%= select_tag "criterion_id",
+                options_for_select(@criteria.map { |criterion| ["#{criterion.criterion_number} — #{criterion.name} (#{criterion.points} б.)", criterion.id] }),
+                class: "form-select", required: true %>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-bold">Студенты, которым объявлена благодарность</label>
+          <div class="border rounded p-3" style="max-height: 320px; overflow-y: auto;">
+            <% @students.each do |student| %>
+              <div class="form-check">
+                <%= check_box_tag "student_ids[]", student.id, false, id: "student_#{student.id}", class: "form-check-input student-checkbox" %>
+                <label class="form-check-label" for="student_<%= student.id %>">
+                  <%= student.full_name %>
+                  <% if student.group_name.present? %>
+                    <span class="text-muted small"><%= student.group_name %></span>
+                  <% end %>
+                </label>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <%= form.submit "Внести приказ", class: "btn btn-primary", id: "submit-button", disabled: true %>
+          <a href="/<%= @user.login %>/orders" class="btn btn-outline-secondary">Назад</a>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  var checkboxes = document.querySelectorAll(".student-checkbox");
+  var submitButton = document.getElementById("submit-button");
+
+  checkboxes.forEach(function (checkbox) {
+    checkbox.addEventListener("change", function () {
+      var anyChecked = Array.from(checkboxes).some(function (item) {
+        return item.checked;
+      });
+      submitButton.disabled = !anyChecked;
+    });
+  });
+</script>
