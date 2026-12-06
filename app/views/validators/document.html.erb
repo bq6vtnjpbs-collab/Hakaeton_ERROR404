@@ -1,0 +1,96 @@
+<div class="container-fluid px-4 py-4">
+  <h1 class="text-primary mb-4">Проверка документа</h1>
+  <!-- Информация о студенте -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+          <h5 class="mb-3"><%= @document.student.full_name %></h5>
+          <p class="mb-2">
+            <strong>Мероприятие:</strong>
+            <%= @document.event.name %>
+          </p>
+          <p class="mb-0">
+            <strong>Загружен:</strong>
+            <%= @document.created_at.strftime("%d.%m.%Y в %H:%M") %>
+          </p>
+        </div>
+        <%= link_to "Назад к списку",
+            "/validator",
+            class: "btn btn-outline-secondary" %>
+      </div>
+    </div>
+  </div>
+  <div class="row g-4">
+    <!-- Оригинал документа -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Оригинал документа</h5>
+          <% if @document.file.attached? %>
+            <% if @document.file.content_type == "application/pdf" %>
+              <iframe
+                src="<%= rails_storage_proxy_path(@document.file, disposition: "inline") %>"
+                width="100%"
+                height="650"
+                style="border: 1px solid #dee2e6; border-radius: 6px;">
+              </iframe>
+            <% elsif @document.file.content_type&.start_with?("image/") %>
+              <div class="text-center">
+                <%= image_tag rails_storage_proxy_path(@document.file, disposition: "inline"),
+                    class: "img-fluid rounded",
+                    style: "max-height: 650px;" %>
+              </div>
+            <% else %>
+              <div class="alert alert-info">
+                Предпросмотр этого формата файла недоступен.
+              </div>
+            <% end %>
+            <div class="mt-3">
+              <%= link_to "Открыть оригинал в новой вкладке",
+                  rails_storage_proxy_path(@document.file, disposition: "inline"),
+                  target: "_blank",
+                  rel: "noopener",
+                  class: "btn btn-outline-primary btn-sm" %>
+            </div>
+          <% else %>
+            <div class="alert alert-warning mb-0">
+              Файл документа отсутствует.
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    <!-- Решение валидатора -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Решение по документу</h5>
+          <%= form_with url: "/validator/documents/#{@document.id}/review",
+              method: :post do |form| %>
+            <div class="mb-4">
+              <%= form.label :comment, "Комментарий",
+                  class: "form-label fw-bold" %>
+              <%= form.text_area :comment,
+                  rows: 5,
+                  class: "form-control",
+                  placeholder: "Оставьте комментарий при необходимости..." %>
+            </div>
+            <div class="d-grid gap-2">
+              <%= form.button "Подтвердить",
+                  type: "submit",
+                  name: "decision",
+                  value: "approved",
+                  class: "btn btn-success" %>
+              <%= form.button "Отклонить",
+                  type: "submit",
+                  name: "decision",
+                  value: "rejected",
+                  class: "btn btn-danger" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

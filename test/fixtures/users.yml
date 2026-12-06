@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  full_name: MyString
+  login: MyString
+  password_digest: MyString
+  role: MyString
+  group_name: MyString
+  institute: MyString
+  study_direction: MyString
+
+two:
+  full_name: MyString
+  login: MyString
+  password_digest: MyString
+  role: MyString
+  group_name: MyString
+  institute: MyString
+  study_direction: MyString

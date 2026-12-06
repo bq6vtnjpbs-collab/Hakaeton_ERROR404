@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  document: one
+  validator: one
+  decision: MyString
+  comment: MyString
+
+two:
+  document: two
+  validator: two
+  decision: MyString
+  comment: MyString

@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  activity_area: MyString
+  criterion_number: MyString
+  name: MyString
+  level: MyString
+  scoring_type: MyString
+  points: 1
+  divide_by_authors: false
+  required_documents: MyText
+
+two:
+  activity_area: MyString
+  criterion_number: MyString
+  name: MyString
+  level: MyString
+  scoring_type: MyString
+  points: 1
+  divide_by_authors: false
+  required_documents: MyText
